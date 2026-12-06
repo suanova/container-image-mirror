@@ -90,13 +90,13 @@ spec:
         - tag: "v1.20.1"
           digest: sha256:00a422252dd875b112f5974321c2feebbdf11c338f8ad131e5ce18e5b3a3bfac
 
-    - name: cuda-sample
-      source: nvcr.io/nvidia/k8s/cuda-sample
-      target: harbor.isuanova.com/mirrors/nvcr.io/nvidia/k8s/cuda-sample
+    - name: sglang
+      source: nvcr.io/nvidia/sglang
+      target: harbor.isuanova.com/mirrors/nvcr.io/nvidia/sglang
       versions:
-        - tag: "vectoradd-cuda12.5.0-ubuntu22.04"
-          digest: sha256:7c7540bdf1f942d4fb6db97069fd6c289471b54ac29e3c7fcdf914cf77af7d41
-
+        - tag: "26.09-py3"
+          digest: sha256:0235bbe1389ebf1dbe6d947c86cd9da76e0944d3929fa4a32d21dc6a373b1284
+  
     - name: dcgm-exporter
       source: nvcr.io/nvidia/k8s/dcgm-exporter
       target: harbor.isuanova.com/mirrors/nvcr.io/nvidia/k8s/dcgm-exporter

@@ -95,7 +95,7 @@ spec:
       target: harbor.isuanova.com/mirrors/nvcr.io/nvidia/sglang
       versions:
         - tag: "26.09-py3"
-          digest: sha256:0235bbe1389ebf1dbe6d947c86cd9da76e0944d3929fa4a32d21dc6a373b1284
+          digest: sha256:edb36119c3c7568692cff32e8c1240cabea9810be2664671c6f88d1ae654b514
 
     - name: dcgm-exporter
       source: nvcr.io/nvidia/k8s/dcgm-exporter

@@ -96,7 +96,7 @@ spec:
       versions:
         - tag: "26.09-py3"
           digest: sha256:0235bbe1389ebf1dbe6d947c86cd9da76e0944d3929fa4a32d21dc6a373b1284
-  
+
     - name: dcgm-exporter
       source: nvcr.io/nvidia/k8s/dcgm-exporter
       target: harbor.isuanova.com/mirrors/nvcr.io/nvidia/k8s/dcgm-exporter

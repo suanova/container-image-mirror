@@ -1566,6 +1566,22 @@
       ]
     },
     {
+      "id": "thead/pytorch-sail",
+      "name": "pytorch-sail",
+      "category": "thead",
+      "source": "download.t-head.cn/docker_release/pytorch",
+      "target": "harbor.isuanova.com/mirrors/download.t-head.cn/docker_release/pytorch",
+      "versions": [
+        {
+          "tag": "sdk2.2.1-2.13.0-ubuntu24.04-hggcrt3-py312-20261123",
+          "digest": "sha256:d339b143cdb53f9ae686d2c6fb501c295e41da2025e66c285552339bd305764b",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gpu/rdma-shared-dev-plugin",
       "name": "rdma-shared-dev-plugin",
       "category": "gpu",

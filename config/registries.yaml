@@ -38,3 +38,6 @@ spec:
     - host: nvcr.io
       auth: anonymous
       tlsVerify: true
+    - host: download.t-head.cn
+      auth: anonymous
+      tlsVerify: true

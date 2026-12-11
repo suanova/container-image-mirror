@@ -58,5 +58,8 @@ jobs:
       - name: Test skopeo copy arguments
         run: ./scripts/tests/test-skopeo-copy.sh
 
+      - name: Test docker-layer normalizer
+        run: ./scripts/tests/test-normalize-docker-layers.sh
+
       - name: Validate manifests
         run: ./scripts/validate.sh

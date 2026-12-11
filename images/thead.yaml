@@ -41,9 +41,13 @@ spec:
     # 漏打 libdcgm.so.4 软链 + 自带过期 DCGM 3.0.41, 真机实测无法启动;
     # 修复 = overlay DCGM 4.8.0 运行时(libdcgm/nv-hostengine/modules)。
     # 修复过程见 installer docs/t-head-ppu.md 与 17_t_head_ppu_exporter.sh 注释。
+    # 2026-12-11: 手工修复层带来了混合 media type(OCI manifest + Docker layer
+    # 类型), skopeo 无法导出 docker-archive, base-release 失败。已在 t-head 项目
+    # 原地把 layer media type 规范化为 OCI(blob digest 不变), 因此 digest 由
+    # 31114248… 变为 3cf973bb…; 见 docs/manifest-media-type-repair.md。
     - name: gpu-prometheus-exporter-ppu
       source: harbor.isuanova.com/t-head/acs/gpu-prometheus-exporter-ppu
       target: harbor.isuanova.com/mirrors/registry-cn-wulanchabu.ack.aliyuncs.com/acs/gpu-prometheus-exporter-ppu
       versions:
         - tag: "ppu-v4.5.3-1.12.16-4.8.2.1-2-0a7d2d1c-aliyun"
-          digest: sha256:31114248ade0eefa1860e1e9d4dea7c58affe08ede7f2dde08d6217d57a7834a
+          digest: sha256:3cf973bbd6d89b97e2da1eb7f3ada3af312ff20645ca44d0d680f2d7af152fa7

@@ -631,7 +631,7 @@
       "versions": [
         {
           "tag": "ppu-v4.5.3-1.12.16-4.8.2.1-2-0a7d2d1c-aliyun",
-          "digest": "sha256:31114248ade0eefa1860e1e9d4dea7c58affe08ede7f2dde08d6217d57a7834a",
+          "digest": "sha256:3cf973bbd6d89b97e2da1eb7f3ada3af312ff20645ca44d0d680f2d7af152fa7",
           "platforms": [
             "linux/amd64"
           ]

@@ -6,3 +6,6 @@ dist/
 # Editor / OS noise
 .DS_Store
 *.swp
+
+# Python bytecode from scripts/tests and scripts/manual.
+__pycache__/

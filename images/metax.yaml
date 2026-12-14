@@ -109,6 +109,9 @@ spec:
       versions:
         - tag: "3.8.1.2-ubuntu22.04-amd64"
           digest: sha256:22b53cbedd584db3e9baf5981073ed1b83a42658751ed98a6fafac26d21dd2f0
+        # Ubuntu 24.04 / MACA 3.9.1.2(平台默认部署版本; METAX_MACA_IMAGE)
+        - tag: "3.9.1.2-ubuntu24.04-amd64"
+          digest: sha256:e9bb170266479520be4ad24421e7675a83dbcb432198923ab86d884ca320582b
 
     - name: metax-driver-image
       source: harbor.isuanova.com/metax/driver-image

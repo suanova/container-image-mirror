@@ -738,12 +738,12 @@
       "id": "thead/gpu-prometheus-exporter-ppu",
       "name": "gpu-prometheus-exporter-ppu",
       "category": "thead",
-      "source": "harbor.isuanova.com/t-head/acs/gpu-prometheus-exporter-ppu",
+      "source": "registry-cn-wulanchabu.ack.aliyuncs.com/acs/gpu-prometheus-exporter-ppu",
       "target": "harbor.isuanova.com/mirrors/registry-cn-wulanchabu.ack.aliyuncs.com/acs/gpu-prometheus-exporter-ppu",
       "versions": [
         {
           "tag": "ppu-v4.5.3-1.12.16-4.8.2.1-2-0a7d2d1c-aliyun",
-          "digest": "sha256:3cf973bbd6d89b97e2da1eb7f3ada3af312ff20645ca44d0d680f2d7af152fa7",
+          "digest": "sha256:b04e2535e5f334bc8a262f8a9223d5cf82b340c6d7d36bbbd89091542938c191",
           "platforms": [
             "linux/amd64"
           ]
@@ -1308,6 +1308,13 @@
         {
           "tag": "3.8.1.2-ubuntu22.04-amd64",
           "digest": "sha256:22b53cbedd584db3e9baf5981073ed1b83a42658751ed98a6fafac26d21dd2f0",
+          "platforms": [
+            "linux/amd64"
+          ]
+        },
+        {
+          "tag": "3.9.1.2-ubuntu24.04-amd64",
+          "digest": "sha256:e9bb170266479520be4ad24421e7675a83dbcb432198923ab86d884ca320582b",
           "platforms": [
             "linux/amd64"
           ]

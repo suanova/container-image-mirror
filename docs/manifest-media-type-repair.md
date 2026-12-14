@@ -1,5 +1,8 @@
 # 修复 OCI manifest 里的 Docker layer media type
 
+> 2026-12-14: t-head exporter 已切换为官方 ACK 镜像（Docker schema2），不再需要
+> 本手册的 normalizer。本文保留给未来出现同类混合 media type 的厂商镜像。
+
 ## 症状
 
 离线打包或用 `skopeo copy` 导出镜像 tar 时中止：

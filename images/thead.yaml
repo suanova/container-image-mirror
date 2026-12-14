@@ -2,16 +2,17 @@ apiVersion: mirror.suanova.io/v1alpha1
 kind: ImageMirrorList
 metadata:
   name: thead
-  description: T-Head PPU images — device-plugin stack (official ACK images, mirrored
-    from Harbor's t-head project) and PyTorch runtime.
+  description: T-Head PPU images — device-plugin stack (official ACK images; device
+    plugin staged in Harbor t-head, exporter sourced directly from ACK) and PyTorch runtime.
 
 spec:
   defaults:
     platforms:
       - linux/amd64
-    # ACK vendor images ship uncompressed OCI layers. Copy only the amd64 manifest
-    # (metax.yaml 模式) so Harbor does not rewrite the manifest; digest pins assert
-    # the amd64 manifest and the post-copy check compares source and target.
+    # ACK vendor images are amd64-only (Docker schema2 or OCI). Copy only the
+    # amd64 manifest (metax.yaml 模式) so Harbor does not rewrite the manifest;
+    # digest pins assert the amd64 manifest and the post-copy check compares
+    # source and target.
     multiarch: false
     allowDigestReplace: true
 
@@ -37,17 +38,15 @@ spec:
         - tag: "v1.4.0-8a13b6d4-topology-aliyun"
           digest: sha256:80c1ce0b126d2af3725b8321763f09b5fc8dc3faa945e58c61e32a5612a9b01b
 
-    # ACK PPU Prometheus exporter —— **构建修复版**(非官方原版): vendor 镜像
-    # 漏打 libdcgm.so.4 软链 + 自带过期 DCGM 3.0.41, 真机实测无法启动;
-    # 修复 = overlay DCGM 4.8.0 运行时(libdcgm/nv-hostengine/modules)。
-    # 修复过程见 installer docs/t-head-ppu.md 与 17_t_head_ppu_exporter.sh 注释。
-    # 2026-12-11: 手工修复层带来了混合 media type(OCI manifest + Docker layer
-    # 类型), skopeo 无法导出 docker-archive, base-release 失败。已在 t-head 项目
-    # 原地把 layer media type 规范化为 OCI(blob digest 不变), 因此 digest 由
-    # 31114248… 变为 3cf973bb…; 见 docs/manifest-media-type-repair.md。
+    # ACK PPU Prometheus exporter —— 官方 ACK 原版(非构建修复版)。
+    # vendor 镜像自带 DCGM 3.0.41 全栈(libdcgm.so.3 + nv-hostengine + modules),
+    # 只缺 libdcgm.so.4; installer 的 DaemonSet 启动时复制一份 vendor 3.0.41
+    # 库并把 SONAME 等长改成 .4, 给 dcgm-exporter 的 `ldconfig -p` 检查提供
+    # cache 锚点(实际加载的仍是 3.0.41)。官方镜像是 Docker schema2, skopeo
+    # 可直接导出 docker-archive, 不需要 media-type normalizer。
     - name: gpu-prometheus-exporter-ppu
-      source: harbor.isuanova.com/t-head/acs/gpu-prometheus-exporter-ppu
+      source: registry-cn-wulanchabu.ack.aliyuncs.com/acs/gpu-prometheus-exporter-ppu
       target: harbor.isuanova.com/mirrors/registry-cn-wulanchabu.ack.aliyuncs.com/acs/gpu-prometheus-exporter-ppu
       versions:
         - tag: "ppu-v4.5.3-1.12.16-4.8.2.1-2-0a7d2d1c-aliyun"
-          digest: sha256:3cf973bbd6d89b97e2da1eb7f3ada3af312ff20645ca44d0d680f2d7af152fa7
+          digest: sha256:b04e2535e5f334bc8a262f8a9223d5cf82b340c6d7d36bbbd89091542938c191

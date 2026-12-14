@@ -153,6 +153,118 @@
       ]
     },
     {
+      "id": "virtualization/cdi-apiserver",
+      "name": "cdi-apiserver",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-apiserver",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-apiserver",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:4ca9f2209790d994b9c77e20a270944d026f5aa1c60455c46aa6cee04fb14a99",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-cloner",
+      "name": "cdi-cloner",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-cloner",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-cloner",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:e5231e4393537ad932457845fa8ca8e8bb401baecc2d44f149736fcba3d29da6",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-controller",
+      "name": "cdi-controller",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-controller",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-controller",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:011e9cbe7b4566e26287c7df45d13affc04dba0d8f4861038ffee3faa95808f7",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-importer",
+      "name": "cdi-importer",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-importer",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-importer",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:bc4b8d8fbfdc0ff8ff8b8ca2d07ef31b1bfe418e3105048a16dbbb517baca063",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-operator",
+      "name": "cdi-operator",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-operator",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:fd8ad45b806936b91950faa39c38b297da08ff964a7e481ff83f9465be52078b",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-uploadproxy",
+      "name": "cdi-uploadproxy",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-uploadproxy",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-uploadproxy",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:a5ebc8610c59d0cf9d9deeb14c9ea0fba429cad26375afd155644b1b2616762c",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cdi-uploadserver",
+      "name": "cdi-uploadserver",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cdi-uploadserver",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cdi-uploadserver",
+      "versions": [
+        {
+          "tag": "v1.67.0",
+          "digest": "sha256:788acec01f79692dae90caa2f7ee64b86c4fb9d0653f07fa0746a5e62c763de1",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "storage/ceph",
       "name": "ceph",
       "category": "storage",
@@ -1836,6 +1948,150 @@
         {
           "tag": "v0.5.1",
           "digest": "sha256:a846793e78fac0d88156ee08f9835b9e29d99b0b316a165ea4a3acf0e27ad0fd",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-api",
+      "name": "virt-api",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-api",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-api",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:fe7be6b3f1b9a1106403a8a42e907fa5e19c8a2fff024e43b4aeb2a4a8a66b28",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-controller",
+      "name": "virt-controller",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-controller",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-controller",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:d1c88096771c0247782b76687d3b357d606bef5d34a44860bd8419735d7d7e53",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-exportproxy",
+      "name": "virt-exportproxy",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-exportproxy",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-exportproxy",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:316de8b93f6e65d0acb61627baf7d6383a93915cdb48c1fa4ce743a391062ce6",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-exportserver",
+      "name": "virt-exportserver",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-exportserver",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-exportserver",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:b629b87653d0add30bd634948766fcc60e88d79971d001948d348b1d568e40e4",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-handler",
+      "name": "virt-handler",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-handler",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-handler",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:5b18edff095be74c9975ce3229041685c3859407ff37f6b80c9936216560ba10",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-launcher",
+      "name": "virt-launcher",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-launcher",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-launcher",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:3f52b218d69052268925d9823bfb1c8b1e33b643a6c7cae0e795c4aee4569235",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-operator",
+      "name": "virt-operator",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-operator",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:1bb31364c8caa0c640b49b19cb0515f0eb85c29b524c603c00f23b39560bab88",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-template-apiserver",
+      "name": "virt-template-apiserver",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-template-apiserver",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-template-apiserver",
+      "versions": [
+        {
+          "tag": "v0.3.0",
+          "digest": "sha256:c98bf1c7561392c0d8de49ceb73bf14a8024f70b5c5e37db9b7b199852198502",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/virt-template-controller",
+      "name": "virt-template-controller",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/virt-template-controller",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/virt-template-controller",
+      "versions": [
+        {
+          "tag": "v0.3.0",
+          "digest": "sha256:d9ada5c6565b7f804c9785c53b364f902aef5dba73ca0535f1c04548afaa3333",
           "platforms": [
             "linux/amd64"
           ]

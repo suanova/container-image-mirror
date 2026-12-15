@@ -75,7 +75,8 @@ list；amd64 子 manifest 的字节和 digest 都不变，生产拉取不受影�
    ```
 
 4. 触发同步：**Actions → Sync images → Run workflow**，`category` 选 `all` 或
-   单个文件。合并 `images/**` 的 PR 到 `main` 也会自动触发。
+   单个文件。合并 `images/**` 的 PR 到 `main` 也会自动触发，只同步本次改动
+   涉及的 category（`config/**` 变更会触发全量）。
 
 ## Manifest 格式
 
@@ -183,8 +184,8 @@ payload 只带 `catalog_commit`。下游按该 commit 重新读取 `index.json`�
 | Workflow | 触发 | 行为 |
 | --- | --- | --- |
 | `validate.yaml` | PR、main push | YAML lint、shellcheck、静态校验；无凭据、无网络 |
-| `sync-images.yaml` | 手动、`images/**` 合入 main | 按文件矩阵并发同步，可选扫描，产出报告；成功后 dispatch 下游 |
-| `scheduled-sync.yaml` | 每周一 03:17 | 重新断言固定版本：补缺失、报漂移；**不会**升级版本 |
+| `sync-images.yaml` | 手动、`images/**` 合入 main | 只同步本次 push 改动的 category（`config/**` 变更或手动选 `all` 时全量），按文件矩阵并发，可选扫描，产出报告；成功后 dispatch 下游 |
+| `scheduled-sync.yaml` | 每周一 03:17 | 全量重新断言固定版本：补缺失、报漂移；**不会**升级版本 |
 | `security-scan.yaml` | 每周一 04:41、手动 | 对 Harbor 中现有 digest 做漏洞扫描 + SBOM |
 | `update-digests.yaml` | sync 成功后、手动 | 从 target 读取缺失 digest，开 PR；不改已有 pin |
 

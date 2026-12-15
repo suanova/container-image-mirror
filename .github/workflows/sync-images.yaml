@@ -46,28 +46,58 @@ jobs:
       categories: ${{ steps.detect.outputs.categories }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The push event's before/after SHAs must both be present to diff.
+          fetch-depth: 0
 
       - name: Detect categories
         id: detect
         env:
           INPUT_CATEGORY: ${{ inputs.category }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
         run: |
           set -euo pipefail
-          if [[ -n "${INPUT_CATEGORY:-}" && "${INPUT_CATEGORY}" != "all" ]]; then
+          all_cats() {
+            find images -maxdepth 1 -type f -name '*.yaml' \
+              | sed 's|^images/||; s|\.yaml$||' | sort \
+              | jq -R -s -c 'split("\n") | map(select(length > 0))'
+          }
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            # Sync only the categories whose manifests (or config, which applies
+            # to every category) changed in this push. Any uncertainty falls
+            # back to a full run. The weekly Scheduled sync re-asserts everything.
+            if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]] \
+              || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              cats=$(all_cats)
+            else
+              changed=()
+              while IFS= read -r path; do
+                [[ -n "$path" ]] && changed+=("$path")
+              done < <(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA")
+              cats=$(./scripts/changed-categories.sh "${changed[@]+"${changed[@]}"}")
+            fi
+          elif [[ -n "${INPUT_CATEGORY:-}" && "${INPUT_CATEGORY}" != "all" ]]; then
             cats=$(printf '%s' "$INPUT_CATEGORY" | jq -R -s -c 'split("\n") | map(select(length > 0))')
           else
-            cats=$(find images -maxdepth 1 -type f -name '*.yaml' \
-              | sed 's|^images/||; s|\.yaml$||' | sort \
-              | jq -R -s -c 'split("\n") | map(select(length > 0))')
+            cats=$(all_cats)
           fi
           if [[ "$cats" == "[]" ]]; then
-            echo "::error::no manifest files found under images/"
-            exit 1
+            if [[ "$EVENT_NAME" == "push" ]]; then
+              echo "::notice::no manifest categories changed in this push; skipping sync"
+            else
+              echo "::error::no manifest files found under images/"
+              exit 1
+            fi
           fi
           echo "categories=$cats" >>"$GITHUB_OUTPUT"
 
   sync:
     needs: plan
+    # A push may touch no manifest (e.g. only a deleted category); in that
+    # case skip the job before the empty matrix is expanded.
+    if: needs.plan.outputs.categories != '[]'
     runs-on: ubuntu-latest
     # Optional: attach protection rules (required reviewers) to this
     # environment so that pushes to Harbor are gated.
@@ -149,7 +179,7 @@ jobs:
 
   report:
     needs: [plan, sync]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && needs.sync.result != 'skipped'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

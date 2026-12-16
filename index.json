@@ -1891,6 +1891,22 @@
       ]
     },
     {
+      "id": "inference/sgl-router",
+      "name": "sgl-router",
+      "category": "inference",
+      "source": "docker.io/lmsysorg/sgl-router",
+      "target": "harbor.isuanova.com/mirrors/docker.io/lmsysorg/sgl-router",
+      "versions": [
+        {
+          "tag": "v0.1.0",
+          "digest": "sha256:461d547638d07c7f6097d4809823239bc932a58b3af869fb3e2a4f548dee969f",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gpu/sglang",
       "name": "sglang",
       "category": "gpu",

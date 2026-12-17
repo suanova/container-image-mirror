@@ -1,0 +1,22 @@
+apiVersion: mirror.suanova.io/v1alpha1
+kind: ImageMirrorList
+metadata:
+  name: inference
+  description: Inference serving routers and gateways (vendor-neutral, CPU-only).
+
+spec:
+  defaults:
+    platforms:
+      - linux/amd64
+
+  images:
+    # sgl-router v0.1.0 — the standalone Rust router from sglang's sgl-router/
+    # tree (independent semver, released from router-v* tags). It replaces the
+    # sglang_router package baked into the sglang images for the PD bundles in
+    # suanova/model-collection (suanova/cubestack#632).
+    - name: sgl-router
+      source: docker.io/lmsysorg/sgl-router
+      target: harbor.isuanova.com/mirrors/docker.io/lmsysorg/sgl-router
+      versions:
+        - tag: "v0.1.0"
+          digest: sha256:461d547638d07c7f6097d4809823239bc932a58b3af869fb3e2a4f548dee969f

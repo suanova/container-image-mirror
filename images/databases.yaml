@@ -2,7 +2,7 @@ apiVersion: mirror.suanova.io/v1alpha1
 kind: ImageMirrorList
 metadata:
   name: databases
-  description: PostgreSQL and Redis operators, servers and exporters.
+  description: PostgreSQL, Redis and SpiceDB datastores, operators and exporters.
 
 spec:
   defaults:
@@ -23,6 +23,13 @@ spec:
       versions:
         - tag: "16.15-system-trixie"
           digest: sha256:1546be7d23066aaf9eb75b07df17c843c98483cede7afdbaf01dca785fb3bf60
+
+    - name: spicedb
+      source: docker.io/authzed/spicedb
+      target: harbor.isuanova.com/mirrors/docker.io/authzed/spicedb
+      versions:
+        - tag: "v1.57.1"
+          digest: sha256:9ea6df2d3cca23ed63aa7205639cf6babaaf1dc9a264ffb1f50c6455658fd6ba
 
     - name: redis
       source: quay.io/opstree/redis

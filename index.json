@@ -1946,6 +1946,22 @@
       ]
     },
     {
+      "id": "databases/spicedb",
+      "name": "spicedb",
+      "category": "databases",
+      "source": "docker.io/authzed/spicedb",
+      "target": "harbor.isuanova.com/mirrors/docker.io/authzed/spicedb",
+      "versions": [
+        {
+          "tag": "v1.57.1",
+          "digest": "sha256:9ea6df2d3cca23ed63aa7205639cf6babaaf1dc9a264ffb1f50c6455658fd6ba",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "observability/thanos",
       "name": "thanos",
       "category": "observability",

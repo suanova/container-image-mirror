@@ -54,7 +54,7 @@ make digests ARGS="--category networking"
 | `databases.yaml` | PostgreSQL / Redis 的 Operator、服务端与 exporter |
 | `observability.yaml` | 指标、告警、面板与配置 reloader |
 | `gpu.yaml` | NVIDIA GPU Operator 栈、驱动与设备插件 |
-| `amd-gpu.yaml` | AMD GPU Operator 栈(ROCm controller/device plugin/KMM) |
+| `amd-gpu.yaml` | AMD GPU Operator 栈(ROCm controller/device plugin/KMM)与 ROCm PyTorch runtime |
 
 确有必要新增领域时，新建 `images/<domain>.yaml`，`metadata.name` 必须与文件名
 一致。新增文件不需要改任何 workflow：矩阵是按目录内容动态展开的。

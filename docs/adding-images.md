@@ -52,6 +52,7 @@ make digests ARGS="--category networking"
 | `networking.yaml` | CNI、负载均衡、网关与数据面 |
 | `storage.yaml` | Ceph、CSI sidecar 与卷供给 |
 | `databases.yaml` | PostgreSQL / Redis 的 Operator、服务端与 exporter |
+| `identity.yaml` | 身份提供者与认证服务 |
 | `observability.yaml` | 指标、告警、面板与配置 reloader |
 | `gpu.yaml` | NVIDIA GPU Operator 栈、驱动与设备插件 |
 | `amd-gpu.yaml` | AMD GPU Operator 栈(ROCm controller/device plugin/KMM) |

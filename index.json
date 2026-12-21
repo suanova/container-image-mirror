@@ -50,6 +50,22 @@
       ]
     },
     {
+      "id": "virtualization/bridge-marker",
+      "name": "bridge-marker",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/bridge-marker",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/bridge-marker",
+      "versions": [
+        {
+          "tag": "0.13.0",
+          "digest": "sha256:f9611ec10bb4aec44b0ec19f9b9d748a36255c089a1f59bc76e5fc37acc0fed2",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "build-tools/buildkit",
       "name": "buildkit",
       "category": "build-tools",
@@ -343,6 +359,22 @@
       ]
     },
     {
+      "id": "virtualization/cluster-network-addons-operator",
+      "name": "cluster-network-addons-operator",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cluster-network-addons-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cluster-network-addons-operator",
+      "versions": [
+        {
+          "tag": "v0.103.0",
+          "digest": "sha256:aa4807c1635af19091804e01ce4512e6c3dd1b8b408f92f0ac1c7a2c5a8a80a6",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "kubernetes/cluster-proportional-autoscaler",
       "name": "cluster-proportional-autoscaler",
       "category": "kubernetes",
@@ -352,6 +384,22 @@
         {
           "tag": "v1.10.3",
           "digest": "sha256:a4d0ab78d5e2ec356c981f361a5ff7012b21ad353b4a980e1ca30c11dda6564b",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cni-default-plugins",
+      "name": "cni-default-plugins",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cni-default-plugins",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cni-default-plugins",
+      "versions": [
+        {
+          "tag": "v1.5.1",
+          "digest": "sha256:976a24392c2a096c38c2663d234b2d3131f5c24558889196d30b9ac1b6716788",
           "platforms": [
             "linux/amd64"
           ]
@@ -1042,6 +1090,38 @@
         {
           "tag": "1.11.0",
           "digest": "sha256:778d97dc3986355625e14392419b3364c487a7c807d4d86ddad1df369129b082",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/kubernetes-nmstate-handler",
+      "name": "kubernetes-nmstate-handler",
+      "category": "virtualization",
+      "source": "quay.io/nmstate/kubernetes-nmstate-handler",
+      "target": "harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-handler",
+      "versions": [
+        {
+          "tag": "v0.87.0",
+          "digest": "sha256:2ddb7fdee22b91bc64f631eb3389bf8877e209355438d1abe51a90fc52604566",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/kubernetes-nmstate-operator",
+      "name": "kubernetes-nmstate-operator",
+      "category": "virtualization",
+      "source": "quay.io/nmstate/kubernetes-nmstate-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-operator",
+      "versions": [
+        {
+          "tag": "v0.87.0",
+          "digest": "sha256:4dce694f01ea9e80caccd9c85638050013aa67580c0e7290cd485b20fe0f5142",
           "platforms": [
             "linux/amd64"
           ]

@@ -2,7 +2,7 @@ apiVersion: mirror.suanova.io/v1alpha1
 kind: ImageMirrorList
 metadata:
   name: amd-gpu
-  description: AMD GPU Operator (ROCm) controller, device plugin, metrics exporter and KMM images.
+  description: AMD GPU Operator (ROCm) controller, device plugin, metrics exporter and KMM images, plus the ROCm PyTorch runtime.
 
 spec:
   defaults:
@@ -46,6 +46,16 @@ spec:
       versions:
         - tag: "6.4"
           digest: sha256:72b323c5d56c511ea75f7353d0fee04e637390dd4874d414020284627a658014
+
+    # ROCm PyTorch runtime base for the platform's rocm-pytorch DevEnvironment
+    # image (cubestack#667). Upstream publishes a single linux/amd64 manifest
+    # (not a manifest list), so the tag digest is the manifest digest.
+    - name: rocm-pytorch
+      source: docker.io/rocm/pytorch
+      target: harbor.isuanova.com/mirrors/docker.io/rocm/pytorch
+      versions:
+        - tag: "rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0"
+          digest: sha256:fe66c7b7b2d746d028471685eab44b399c8a31b89a66bf5ca6c6473cd5432fb1
 
     - name: kernel-module-management-operator
       source: docker.io/rocm/kernel-module-management-operator

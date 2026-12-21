@@ -1916,6 +1916,22 @@
       ]
     },
     {
+      "id": "amd-gpu/rocm-pytorch",
+      "name": "rocm-pytorch",
+      "category": "amd-gpu",
+      "source": "docker.io/rocm/pytorch",
+      "target": "harbor.isuanova.com/mirrors/docker.io/rocm/pytorch",
+      "versions": [
+        {
+          "tag": "rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0",
+          "digest": "sha256:fe66c7b7b2d746d028471685eab44b399c8a31b89a66bf5ca6c6473cd5432fb1",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "amd-gpu/rocm-terminal",
       "name": "rocm-terminal",
       "category": "amd-gpu",

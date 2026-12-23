@@ -2,7 +2,7 @@ apiVersion: mirror.suanova.io/v1alpha1
 kind: ImageMirrorList
 metadata:
   name: amd-gpu
-  description: AMD GPU Operator (ROCm) controller, device plugin, metrics exporter and KMM images, plus the ROCm PyTorch runtime.
+  description: AMD GPU Operator (ROCm) controller, device plugin, metrics exporter and KMM images, plus the ROCm PyTorch and SGLang runtimes.
 
 spec:
   defaults:
@@ -56,6 +56,16 @@ spec:
       versions:
         - tag: "rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0"
           digest: sha256:fe66c7b7b2d746d028471685eab44b399c8a31b89a66bf5ca6c6473cd5432fb1
+
+    # SGLang ROCm runtime for the Qwen3.8-27B bundle on AMD Radeon GPUs
+    # (suanova/model-collection). The manifest list carries the linux/amd64
+    # image plus provenance attestations; the pinned digest is the index digest.
+    - name: sgl-dev
+      source: docker.io/rocm/sgl-dev
+      target: harbor.isuanova.com/mirrors/docker.io/rocm/sgl-dev
+      versions:
+        - tag: "v0.5.15.post1-ubuntu24.04-py3.14-rocm10.0.0"
+          digest: sha256:13171073ebf66fee0a1473d43ae8080cc7f8500fa213ddf1507f158fbb6dd63a
 
     - name: kernel-module-management-operator
       source: docker.io/rocm/kernel-module-management-operator

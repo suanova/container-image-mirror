@@ -2003,6 +2003,22 @@
       ]
     },
     {
+      "id": "amd-gpu/sgl-dev",
+      "name": "sgl-dev",
+      "category": "amd-gpu",
+      "source": "docker.io/rocm/sgl-dev",
+      "target": "harbor.isuanova.com/mirrors/docker.io/rocm/sgl-dev",
+      "versions": [
+        {
+          "tag": "v0.5.15.post1-ubuntu24.04-py3.14-rocm10.0.0",
+          "digest": "sha256:13171073ebf66fee0a1473d43ae8080cc7f8500fa213ddf1507f158fbb6dd63a",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "inference/sgl-router",
       "name": "sgl-router",
       "category": "inference",

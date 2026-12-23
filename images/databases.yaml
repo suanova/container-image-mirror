@@ -28,8 +28,15 @@ spec:
       source: docker.io/authzed/spicedb
       target: harbor.isuanova.com/mirrors/docker.io/authzed/spicedb
       versions:
-        - tag: "v1.57.1"
-          digest: sha256:9ea6df2d3cca23ed63aa7205639cf6babaaf1dc9a264ffb1f50c6455658fd6ba
+        - tag: "v1.56.2"
+          digest: sha256:aa96009a0477f8a759149823407d47ad16d1a74390bae3102b3b0b7143502764
+
+    - name: spicedb-operator
+      source: ghcr.io/authzed/spicedb-operator
+      target: harbor.isuanova.com/mirrors/ghcr.io/authzed/spicedb-operator
+      versions:
+        - tag: "v1.27.0"
+          digest: sha256:c4c64792cd8ab0222983ab5ffc1964687d4366f2e567ae204eb5223ae8c43a78
 
     - name: redis
       source: quay.io/opstree/redis

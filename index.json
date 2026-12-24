@@ -767,6 +767,22 @@
       ]
     },
     {
+      "id": "virtualization/ib-sriov-cni",
+      "name": "ib-sriov-cni",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/ib-sriov-cni",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/ib-sriov-cni",
+      "versions": [
+        {
+          "tag": "v1.3.0",
+          "digest": "sha256:1489aa5595349cd85b9b4165674c0118e726d0db0ec1cc27754c0db9051a0305",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "amd-gpu/k8s-device-plugin",
       "name": "k8s-device-plugin",
       "category": "amd-gpu",
@@ -961,6 +977,12 @@
       "source": "quay.io/brancz/kube-rbac-proxy",
       "target": "harbor.isuanova.com/mirrors/quay.io/brancz/kube-rbac-proxy",
       "versions": [
+        {
+          "tag": "v0.23.0",
+          "platforms": [
+            "linux/amd64"
+          ]
+        },
         {
           "tag": "v0.23.1",
           "digest": "sha256:c280684dd23793fb2f287d1f4efc84b7800b3e01205d770b98694827bfe514cb",
@@ -1462,6 +1484,22 @@
       ]
     },
     {
+      "id": "virtualization/network-resources-injector",
+      "name": "network-resources-injector",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/network-resources-injector",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/network-resources-injector",
+      "versions": [
+        {
+          "tag": "v1.10.0",
+          "digest": "sha256:a0e064e3d49b3602fdc941f9b8a2c9db76f00fd5ebec00b459d42738fda40ade",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "networking/nginx",
       "name": "nginx",
       "category": "networking",
@@ -1575,6 +1613,22 @@
         {
           "tag": "595-6.8.0-151-generic-ubuntu24.04",
           "digest": "sha256:0c1f82be3a7f9102b442e0a980810a7761a8039abee74d92e4020ae9321b2980",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/ovs-cni-plugin",
+      "name": "ovs-cni-plugin",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/ovs-cni-plugin",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/ovs-cni-plugin",
+      "versions": [
+        {
+          "tag": "v0.40.0",
+          "digest": "sha256:e59f7ed19d305e0d99db5eb58be52b49394164f3eea0c6db66e6083df5b7d8f2",
           "platforms": [
             "linux/amd64"
           ]
@@ -1726,6 +1780,22 @@
         {
           "tag": "sdk2.2.1-2.13.0-ubuntu24.04-hggcrt3-py312-20261123",
           "digest": "sha256:d339b143cdb53f9ae686d2c6fb501c295e41da2025e66c285552339bd305764b",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/rdma-cni",
+      "name": "rdma-cni",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/rdma-cni",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/rdma-cni",
+      "versions": [
+        {
+          "tag": "v1.6.0",
+          "digest": "sha256:b4ad813b06f704ae685fd44b2460c79b4402a25d42a21165a04f3403d48e51ae",
           "platforms": [
             "linux/amd64"
           ]
@@ -1955,6 +2025,102 @@
         {
           "tag": "v1.57.1",
           "digest": "sha256:9ea6df2d3cca23ed63aa7205639cf6babaaf1dc9a264ffb1f50c6455658fd6ba",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-cni",
+      "name": "sriov-cni",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-cni",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-cni",
+      "versions": [
+        {
+          "tag": "v2.10.0",
+          "digest": "sha256:0f225c399f080445c70ff6ca5c8439c607f515688a24c7a65b733cf758e76376",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-network-device-plugin",
+      "name": "sriov-network-device-plugin",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-network-device-plugin",
+      "versions": [
+        {
+          "tag": "v3.11.0",
+          "digest": "sha256:7c5901727d4500f103f038c178b41dc6450afa6f324306c1973495c9a7c4f5a5",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-network-metrics-exporter",
+      "name": "sriov-network-metrics-exporter",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-network-metrics-exporter",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-network-metrics-exporter",
+      "versions": [
+        {
+          "tag": "v1.2.0",
+          "digest": "sha256:dd2abdd7b907aa384f40d12a2d09a7afee820476015aec225b21dd680da3c85d",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-network-operator",
+      "name": "sriov-network-operator",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-network-operator",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-network-operator",
+      "versions": [
+        {
+          "tag": "v1.7.0",
+          "digest": "sha256:696784d99c94f841d482d02757b2772b8eb8e5d28d54bc6b265863ca7e3b6428",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-network-operator-config-daemon",
+      "name": "sriov-network-operator-config-daemon",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-network-operator-config-daemon",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-network-operator-config-daemon",
+      "versions": [
+        {
+          "tag": "v1.7.0",
+          "digest": "sha256:6c2ae357e4c9c55a34a71d80aac6a1dfb0aa1880824c379bdb72e8d255135f53",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/sriov-network-operator-webhook",
+      "name": "sriov-network-operator-webhook",
+      "category": "virtualization",
+      "source": "ghcr.io/k8snetworkplumbingwg/sriov-network-operator-webhook",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/k8snetworkplumbingwg/sriov-network-operator-webhook",
+      "versions": [
+        {
+          "tag": "v1.7.0",
+          "digest": "sha256:80f43f926061854d109ff69b38e4479ab46c45c8775031e11b2e0071028c1d2f",
           "platforms": [
             "linux/amd64"
           ]

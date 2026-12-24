@@ -2,18 +2,20 @@ apiVersion: mirror.suanova.io/v1alpha1
 kind: ImageMirrorList
 metadata:
   name: virtualization
-  description: KubeVirt and CDI — the hypervisor and the disk importer the platform's
-    VM environments run on (catalog components kubevirt / cdi in cubestack-operator).
+  description: KubeVirt, CDI, CNAO and kubernetes-nmstate — the hypervisor, disk
+    importer and VM host networking stack (catalog components kubevirt / cdi in
+    cubestack-operator, plus the installer's VM support prerequisites).
 
 spec:
   defaults:
     platforms:
       - linux/amd64
-    # 14 of the 16 images below carry uncompressed OCI layers
+    # 14 of the 16 KubeVirt/CDI images below carry uncompressed OCI layers
     # (application/vnd.oci.image.layer.v1.tar). A docker:// destination compresses
     # those on push, which moves the manifest digest, so copy only the amd64
     # manifest with --preserve-digests and pin the amd64 child digest — the same
-    # mode as metax.yaml / thead.yaml.
+    # mode as metax.yaml / thead.yaml. The CNAO/nmstate images at the bottom
+    # override this with multiarch: true (their layers are gzip-compressed).
     multiarch: false
 
   images:
@@ -144,6 +146,51 @@ spec:
         - tag: "v1.67.0"
           digest: sha256:788acec01f79692dae90caa2f7ee64b86c4fb9d0653f07fa0746a5e62c763de1
 
+    # CNAO v0.103.0 (linuxBridge model B: reuses the standalone Multus) and
+    # kubernetes-nmstate v0.87.0 — the installer's VM support prerequisites
+    # (versions/base.yaml vm-support group). Unlike the KubeVirt/CDI images
+    # above, these carry gzip-compressed layers, so the full manifest list can
+    # be copied to a docker:// destination without moving the digest; override
+    # multiarch: false so the manifest-list digest stays identical to upstream.
+    - name: cluster-network-addons-operator
+      source: quay.io/kubevirt/cluster-network-addons-operator
+      target: harbor.isuanova.com/mirrors/quay.io/kubevirt/cluster-network-addons-operator
+      multiarch: true
+      versions:
+        - tag: "v0.103.0"
+          digest: sha256:aa4807c1635af19091804e01ce4512e6c3dd1b8b408f92f0ac1c7a2c5a8a80a6
+
+    - name: cni-default-plugins
+      source: quay.io/kubevirt/cni-default-plugins
+      target: harbor.isuanova.com/mirrors/quay.io/kubevirt/cni-default-plugins
+      multiarch: true
+      versions:
+        - tag: "v1.5.1"
+          digest: sha256:976a24392c2a096c38c2663d234b2d3131f5c24558889196d30b9ac1b6716788
+
+    - name: bridge-marker
+      source: quay.io/kubevirt/bridge-marker
+      target: harbor.isuanova.com/mirrors/quay.io/kubevirt/bridge-marker
+      multiarch: true
+      versions:
+        - tag: "0.13.0"
+          digest: sha256:f9611ec10bb4aec44b0ec19f9b9d748a36255c089a1f59bc76e5fc37acc0fed2
+
+    - name: kubernetes-nmstate-operator
+      source: quay.io/nmstate/kubernetes-nmstate-operator
+      target: harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-operator
+      multiarch: true
+      versions:
+        - tag: "v0.87.0"
+          digest: sha256:4dce694f01ea9e80caccd9c85638050013aa67580c0e7290cd485b20fe0f5142
+
+    - name: kubernetes-nmstate-handler
+      source: quay.io/nmstate/kubernetes-nmstate-handler
+      target: harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-handler
+      multiarch: true
+      versions:
+        - tag: "v0.87.0"
+          digest: sha256:2ddb7fdee22b91bc64f631eb3389bf8877e209355438d1abe51a90fc52604566
     # SR-IOV Network Operator v1.7.0 — the optional GPU/NIC vfio-passthrough
     # stack pinned by cubestack-installer's `SRIOV_PASSTHROUGH_ENABLED` (MetaX
     # vfio-gpu resource). The operator chart at v1.7.0 references these exact

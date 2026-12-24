@@ -50,6 +50,22 @@
       ]
     },
     {
+      "id": "virtualization/bridge-marker",
+      "name": "bridge-marker",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/bridge-marker",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/bridge-marker",
+      "versions": [
+        {
+          "tag": "0.13.0",
+          "digest": "sha256:f9611ec10bb4aec44b0ec19f9b9d748a36255c089a1f59bc76e5fc37acc0fed2",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "build-tools/buildkit",
       "name": "buildkit",
       "category": "build-tools",
@@ -343,6 +359,22 @@
       ]
     },
     {
+      "id": "virtualization/cluster-network-addons-operator",
+      "name": "cluster-network-addons-operator",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cluster-network-addons-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cluster-network-addons-operator",
+      "versions": [
+        {
+          "tag": "v0.103.0",
+          "digest": "sha256:aa4807c1635af19091804e01ce4512e6c3dd1b8b408f92f0ac1c7a2c5a8a80a6",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "kubernetes/cluster-proportional-autoscaler",
       "name": "cluster-proportional-autoscaler",
       "category": "kubernetes",
@@ -352,6 +384,22 @@
         {
           "tag": "v1.10.3",
           "digest": "sha256:a4d0ab78d5e2ec356c981f361a5ff7012b21ad353b4a980e1ca30c11dda6564b",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/cni-default-plugins",
+      "name": "cni-default-plugins",
+      "category": "virtualization",
+      "source": "quay.io/kubevirt/cni-default-plugins",
+      "target": "harbor.isuanova.com/mirrors/quay.io/kubevirt/cni-default-plugins",
+      "versions": [
+        {
+          "tag": "v1.5.1",
+          "digest": "sha256:976a24392c2a096c38c2663d234b2d3131f5c24558889196d30b9ac1b6716788",
           "platforms": [
             "linux/amd64"
           ]
@@ -886,6 +934,22 @@
       ]
     },
     {
+      "id": "identity/keycloak",
+      "name": "keycloak",
+      "category": "identity",
+      "source": "quay.io/keycloak/keycloak",
+      "target": "harbor.isuanova.com/mirrors/quay.io/keycloak/keycloak",
+      "versions": [
+        {
+          "tag": "26.8.2",
+          "digest": "sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "observability/kiwigrid-k8s-sidecar-quay",
       "name": "kiwigrid-k8s-sidecar-quay",
       "category": "observability",
@@ -1064,6 +1128,38 @@
         {
           "tag": "1.11.0",
           "digest": "sha256:778d97dc3986355625e14392419b3364c487a7c807d4d86ddad1df369129b082",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/kubernetes-nmstate-handler",
+      "name": "kubernetes-nmstate-handler",
+      "category": "virtualization",
+      "source": "quay.io/nmstate/kubernetes-nmstate-handler",
+      "target": "harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-handler",
+      "versions": [
+        {
+          "tag": "v0.87.0",
+          "digest": "sha256:2ddb7fdee22b91bc64f631eb3389bf8877e209355438d1abe51a90fc52604566",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtualization/kubernetes-nmstate-operator",
+      "name": "kubernetes-nmstate-operator",
+      "category": "virtualization",
+      "source": "quay.io/nmstate/kubernetes-nmstate-operator",
+      "target": "harbor.isuanova.com/mirrors/quay.io/nmstate/kubernetes-nmstate-operator",
+      "versions": [
+        {
+          "tag": "v0.87.0",
+          "digest": "sha256:4dce694f01ea9e80caccd9c85638050013aa67580c0e7290cd485b20fe0f5142",
           "platforms": [
             "linux/amd64"
           ]
@@ -1906,6 +2002,22 @@
       ]
     },
     {
+      "id": "amd-gpu/rocm-pytorch",
+      "name": "rocm-pytorch",
+      "category": "amd-gpu",
+      "source": "docker.io/rocm/pytorch",
+      "target": "harbor.isuanova.com/mirrors/docker.io/rocm/pytorch",
+      "versions": [
+        {
+          "tag": "rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0",
+          "digest": "sha256:fe66c7b7b2d746d028471685eab44b399c8a31b89a66bf5ca6c6473cd5432fb1",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "amd-gpu/rocm-terminal",
       "name": "rocm-terminal",
       "category": "amd-gpu",
@@ -1954,6 +2066,22 @@
         {
           "tag": "v0.0.5",
           "digest": "sha256:5b59e2e534c804381eb0055f7e2511eea812bae33f1ea67e306dab64870454bb",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amd-gpu/sgl-dev",
+      "name": "sgl-dev",
+      "category": "amd-gpu",
+      "source": "docker.io/rocm/sgl-dev",
+      "target": "harbor.isuanova.com/mirrors/docker.io/rocm/sgl-dev",
+      "versions": [
+        {
+          "tag": "v0.5.15.post1-ubuntu24.04-py3.14-rocm10.0.0",
+          "digest": "sha256:13171073ebf66fee0a1473d43ae8080cc7f8500fa213ddf1507f158fbb6dd63a",
           "platforms": [
             "linux/amd64"
           ]
@@ -2023,8 +2151,24 @@
       "target": "harbor.isuanova.com/mirrors/docker.io/authzed/spicedb",
       "versions": [
         {
-          "tag": "v1.57.1",
-          "digest": "sha256:9ea6df2d3cca23ed63aa7205639cf6babaaf1dc9a264ffb1f50c6455658fd6ba",
+          "tag": "v1.56.2",
+          "digest": "sha256:aa96009a0477f8a759149823407d47ad16d1a74390bae3102b3b0b7143502764",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "databases/spicedb-operator",
+      "name": "spicedb-operator",
+      "category": "databases",
+      "source": "ghcr.io/authzed/spicedb-operator",
+      "target": "harbor.isuanova.com/mirrors/ghcr.io/authzed/spicedb-operator",
+      "versions": [
+        {
+          "tag": "v1.27.0",
+          "digest": "sha256:c4c64792cd8ab0222983ab5ffc1964687d4366f2e567ae204eb5223ae8c43a78",
           "platforms": [
             "linux/amd64"
           ]

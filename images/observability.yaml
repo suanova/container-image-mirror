@@ -35,6 +35,7 @@ spec:
       source: quay.io/brancz/kube-rbac-proxy
       target: harbor.isuanova.com/mirrors/quay.io/brancz/kube-rbac-proxy
       versions:
+        - tag: "v0.23.0"
         - tag: "v0.23.1"
           digest: sha256:c280684dd23793fb2f287d1f4efc84b7800b3e01205d770b98694827bfe514cb
 

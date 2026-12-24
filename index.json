@@ -343,6 +343,54 @@
       ]
     },
     {
+      "id": "kubernetes/cert-manager-cainjector",
+      "name": "cert-manager-cainjector",
+      "category": "kubernetes",
+      "source": "quay.io/jetstack/cert-manager-cainjector",
+      "target": "harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-cainjector",
+      "versions": [
+        {
+          "tag": "v1.15.3",
+          "digest": "sha256:e0ce8ae280c8d7263663b6a6d3ea5e122632936cde9bdd5321cf7109199f51aa",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes/cert-manager-controller",
+      "name": "cert-manager-controller",
+      "category": "kubernetes",
+      "source": "quay.io/jetstack/cert-manager-controller",
+      "target": "harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-controller",
+      "versions": [
+        {
+          "tag": "v1.15.3",
+          "digest": "sha256:eee34b3de2dd63f7e5ac459fc2d407662d433fd267d574557b76ee3c7d4bc44f",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes/cert-manager-webhook",
+      "name": "cert-manager-webhook",
+      "category": "kubernetes",
+      "source": "quay.io/jetstack/cert-manager-webhook",
+      "target": "harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-webhook",
+      "versions": [
+        {
+          "tag": "v1.15.3",
+          "digest": "sha256:fdcb9ac4963fa1bb0c9d7cad38f0ba2c65328aa436f8653c998594d936a96488",
+          "platforms": [
+            "linux/amd64"
+          ]
+        }
+      ]
+    },
+    {
       "id": "databases/cloudnative-pg-operator",
       "name": "cloudnative-pg-operator",
       "category": "databases",

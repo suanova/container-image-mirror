@@ -36,6 +36,24 @@ spec:
       versions:
         - tag: "1.11.0"
           digest: sha256:778d97dc3986355625e14392419b3364c487a7c807d4d86ddad1df369129b082
+    - name: cert-manager-controller
+      source: quay.io/jetstack/cert-manager-controller
+      target: harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-controller
+      versions:
+        - tag: "v1.15.3"
+          digest: sha256:eee34b3de2dd63f7e5ac459fc2d407662d433fd267d574557b76ee3c7d4bc44f
+    - name: cert-manager-cainjector
+      source: quay.io/jetstack/cert-manager-cainjector
+      target: harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-cainjector
+      versions:
+        - tag: "v1.15.3"
+          digest: sha256:e0ce8ae280c8d7263663b6a6d3ea5e122632936cde9bdd5321cf7109199f51aa
+    - name: cert-manager-webhook
+      source: quay.io/jetstack/cert-manager-webhook
+      target: harbor.isuanova.com/mirrors/quay.io/jetstack/cert-manager-webhook
+      versions:
+        - tag: "v1.15.3"
+          digest: sha256:fdcb9ac4963fa1bb0c9d7cad38f0ba2c65328aa436f8653c998594d936a96488
     - name: kube-vip
       source: ghcr.io/kube-vip/kube-vip
       target: harbor.isuanova.com/mirrors/ghcr.io/kube-vip/kube-vip
